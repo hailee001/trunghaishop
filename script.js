@@ -748,3 +748,14 @@ function approveOrderViaWeb(targetUser, orderIndex) {
         showToast(`Đã duyệt hoàn thành đơn hàng cho tài khoản ${targetUser}!`, 'success');
     }
 }
+// Code kích hoạt nhạc nền tự động ngay khi người dùng tương tác với web
+document.addEventListener('click', function playMusicOnce() {
+    let audio = document.getElementById('bgMusic');
+    if (audio && audio.paused) {
+        audio.play().catch(error => {
+            console.log("Trình duyệt chặn autoplay âm thanh: ", error);
+        });
+    }
+    // Xóa sự kiện lắng nghe sau lần click đầu tiên để tối ưu hiệu suất
+    document.removeEventListener('click', playMusicOnce);
+});
