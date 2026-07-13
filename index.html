@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trung Hai Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <div id="auth-container" class="container">
+        <div class="auth-box">
+            <h1 class="logo-text">Trung Hai Store</h1>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Đăng Nhập</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Đăng Kí</button>
+            </div>
+            <form id="login-form" class="auth-form active-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="login-username" placeholder="Tên tài khoản" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Mật khẩu" required>
+                </div>
+                <div class="forgot-pw-container">
+                    <a href="#" onclick="forgotPassword()" class="forgot-pw">Quên mật khẩu?</a>
+                </div>
+                <button type="submit" class="btn btn-primary">Đăng Nhập</button>
+            </form>
+            <form id="register-form" class="auth-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="reg-username" placeholder="Tên tài khoản" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="reg-password" placeholder="Mật khẩu" required>
+                </div>
+                <button type="submit" class="btn btn-success">Đăng Kí</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-container" class="container hidden">
+        <header class="top-header">
+            <h2 class="logo-text-small">Trung Hai Store</h2>
+            
+            <div class="marquee-wrapper">
+                <div class="marquee-content">
+                    🔥 Chào mừng đến với TRUNG HAI STORE! Nhận ngay khuyến mãi +10% giá trị nạp tiền cho lần nạp đầu tiên! 💸 Khách hàng vừa nạp thành công 500k ⚡ Hệ thống tự động xử lý dịch vụ MXH 24/7 siêu tốc!
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="global-balance">
+                    <i class="fas fa-wallet"></i> <span id="header-balance">0</span> đ
+                </div>
+                <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <nav class="navbar">
+            <div class="nav-links">
+                <button class="nav-btn active" onclick="switchAppTab('store')"><i class="fas fa-store"></i> <span>Cửa hàng</span></button>
+                <button class="nav-btn" onclick="switchAppTab('usage')"><i class="fas fa-laptop-code"></i> <span>Sử dụng</span></button>
+                <button class="nav-btn" onclick="switchAppTab('deposit')"><i class="fas fa-qrcode"></i> <span>Nạp tiền</span></button>
+                <button class="nav-btn" onclick="switchAppTab('profile')"><i class="fas fa-user"></i> <span>Tôi</span></button>
+                <button class="nav-btn" id="nav-admin" onclick="switchAppTab('admin')" style="display: none; color: #ef4444;"><i class="fas fa-user-shield"></i> <span>Quản trị</span></button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div id="store-tab" class="app-tab active-tab">
+                <h2 class="section-title">Gian Hàng Công Nghệ & Dịch Vụ</h2>
+                <div class="product-grid">
+                    
+                    <!-- 1. OFFICE 365 -->
+                    <div class="product-card">
+                        <div class="product-banner">
+                            <img src="anhoffice365.jpg" alt="Office 365" onerror="this.src='https://i.imgur.com/QpZ4d3J.png'">
+                        </div>
+                        <div class="product-info">
+                            <h3>Kích hoạt Office 365</h3>
+                            <p class="desc">Bản quyền chính hãng, mở khóa toàn bộ tính năng Office cao cấp trọn đời.</p>
+                            <p class="price">50.000 VNĐ</p>
+                            <button class="btn btn-primary buy-btn" onclick="buyProduct('Kích hoạt Office 365', 50000)">Mua Ngay</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. DỊCH VỤ TIKTOK -->
+                    <div class="product-card">
+                        <div class="product-banner">
+                            <img src="tiktok.jpg" alt="Dịch Vụ TikTok" onerror="this.src='https://i.imgur.com/QpZ4d3J.png'">
+                        </div>
+                        <div class="product-info">
+                            <h3>Dịch Vụ TikTok</h3>
+                            <p class="desc">Tăng tương tác, xây dựng kênh TikTok triệu view nhanh chóng.</p>
+                            <div style="margin: 10px 0;">
+                                <label style="font-size: 12px; font-weight: bold; color: var(--text-muted);">Chọn gói dịch vụ:</label>
+                                <select id="tiktok-variant" onchange="onVariantChange('tiktok')" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 14px; margin-top: 5px;">
+                                    <option value="60000" data-name="TikTok - 1k người theo dõi">1k người theo dõi (60k)</option>
+                                    <option value="260000" data-name="TikTok - 5k người theo dõi">5k người theo dõi (260k)</option>
+                                    <option value="550000" data-name="TikTok - 10k người theo dõi">10k người theo dõi (550k)</option>
+                                    <option value="30000" data-name="TikTok - 1k tym">1k tym (30k)</option>
+                                    <option value="90000" data-name="TikTok - 5k tym">5k tym (90k)</option>
+                                    <option value="180000" data-name="TikTok - 10k tym">10k tym (180k)</option>
+                                    <option value="10000" data-name="TikTok - 10k view">10k view (10k)</option>
+                                    <option value="30000" data-name="TikTok - 100k view">100k view (30k)</option>
+                                    <option value="200000" data-name="TikTok - 1tr view">1tr view (200k)</option>
+                                </select>
+                            </div>
+                            <p class="price" id="tiktok-price">60.000 VNĐ</p>
+                            <button class="btn btn-primary buy-btn" onclick="buyVariantProduct('tiktok')">Mua Ngay</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. DỊCH VỤ YOUTUBE -->
+                    <div class="product-card">
+                        <div class="product-banner">
+                            <img src="youtube.jpg" alt="Dịch Vụ YouTube" onerror="this.src='https://i.imgur.com/QpZ4d3J.png'">
+                        </div>
+                        <div class="product-info">
+                            <h3>Dịch Vụ YouTube</h3>
+                            <p class="desc">Xem video không quảng cáo, nghe nhạc nền Premium mượt mà.</p>
+                            <div style="margin: 10px 0;">
+                                <label style="font-size: 12px; font-weight: bold; color: var(--text-muted);">Chọn thời hạn:</label>
+                                <select id="youtube-variant" onchange="onVariantChange('youtube')" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 14px; margin-top: 5px;">
+                                    <option value="50000" data-name="YouTube - Premium 1 tháng">Premium 1 tháng (50k)</option>
+                                    <option value="150000" data-name="YouTube - Premium 3 tháng">Premium 3 tháng (150k)</option>
+                                    <option value="300000" data-name="YouTube - Premium 6 tháng">Premium 6 tháng (300k)</option>
+                                    <option value="570000" data-name="YouTube - Premium 1 năm">Premium 1 năm (570k)</option>
+                                </select>
+                            </div>
+                            <p class="price" id="youtube-price">50.000 VNĐ</p>
+                            <button class="btn btn-primary buy-btn" onclick="buyVariantProduct('youtube')">Mua Ngay</button>
+                        </div>
+                    </div>
+
+                    <!-- 4. DỊCH VỤ FACEBOOK -->
+                    <div class="product-card">
+                        <div class="product-banner">
+                            <img src="facebook.jpg" alt="Dịch Vụ Facebook" onerror="this.src='https://i.imgur.com/QpZ4d3J.png'">
+                        </div>
+                        <div class="product-info">
+                            <h3>Dịch Vụ Facebook</h3>
+                            <p class="desc">Tăng độ uy tín cho profile cá nhân và Fanpage bán hàng chuyên nghiệp.</p>
+                            <div style="margin: 10px 0;">
+                                <label style="font-size: 12px; font-weight: bold; color: var(--text-muted);">Chọn gói dịch vụ:</label>
+                                <select id="facebook-variant" onchange="onVariantChange('facebook')" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 14px; margin-top: 5px;">
+                                    <option value="60000" data-name="Facebook - 1k theo dõi">1k theo dõi (60k)</option>
+                                    <option value="250000" data-name="Facebook - 5k theo dõi">5k theo dõi (250k)</option>
+                                    <option value="450000" data-name="Facebook - 10k theo dõi">10k theo dõi (450k)</option>
+                                    <option value="50000" data-name="Facebook - 1k like">1k like (50k)</option>
+                                    <option value="80000" data-name="Facebook - 1k cmt">1k cmt (80k)</option>
+                                    <option value="70000" data-name="Facebook - 50k share ảo">50k share ảo (70k)</option>
+                                </select>
+                            </div>
+                            <p class="price" id="facebook-price">60.000 VNĐ</p>
+                            <button class="btn btn-primary buy-btn" onclick="buyVariantProduct('facebook')">Mua Ngay</button>
+                        </div>
+                    </div>
+
+                    <!-- 5. DỊCH VỤ INSTAGRAM -->
+                    <div class="product-card">
+                        <div class="product-banner">
+                            <img src="Instagram.jpg" alt="Dịch Vụ Instagram" onerror="this.src='https://i.imgur.com/QpZ4d3J.png'">
+                        </div>
+                        <div class="product-info">
+                            <h3>Instagram</h3>
+                            <p class="desc">Bứt phá lượt tương tác hình ảnh, video ngắn Reels trên Instagram.</p>
+                            <div style="margin: 10px 0;">
+                                <label style="font-size: 12px; font-weight: bold; color: var(--text-muted);">Chọn gói dịch vụ:</label>
+                                <select id="instagram-variant" onchange="onVariantChange('instagram')" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 14px; margin-top: 5px;">
+                                    <option value="65000" data-name="Instagram - 1k theo dõi">1k theo dõi (65k)</option>
+                                    <option value="30000" data-name="Instagram - 1k like">1k like (30k)</option>
+                                    <option value="10000" data-name="Instagram - 10k view">10k view (10k)</option>
+                                </select>
+                            </div>
+                            <p class="price" id="instagram-price">65.000 VNĐ</p>
+                            <button class="btn btn-primary buy-btn" onclick="buyVariantProduct('instagram')">Mua Ngay</button>
+                        </div>
+                    </div>
+
+                    <!-- 6. DỊCH VỤ NETFLIX -->
+                    <div class="product-card">
+                        <div class="product-banner">
+                            <img src="Netflix.jpg" alt="Dịch Vụ Netflix" onerror="this.src='https://i.imgur.com/QpZ4d3J.png'">
+                        </div>
+                        <div class="product-info">
+                            <h3>Dịch Vụ Netflix</h3>
+                            <p class="desc">Thưởng thức kho phim khổng lồ, bản quyền và sắc nét cùng Netflix.</p>
+                            <div style="margin: 10px 0;">
+                                <label style="font-size: 12px; font-weight: bold; color: var(--text-muted);">Chọn gói dịch vụ:</label>
+                                <select id="netflix-variant" onchange="onVariantChange('netflix')" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 14px; margin-top: 5px;">
+                                    <option value="80000" data-name="Netflix - Private 1 tháng">Private 1 tháng (80k)</option>
+                                    <option value="95000" data-name="Netflix - Extra 1 tháng">Extra 1 tháng (95k)</option>
+                                    <option value="60000" data-name="Netflix - Share 1 tháng">Share 1 tháng (60k)</option>
+                                    <option value="570000" data-name="Netflix - Share 1 năm">Share 1 năm (570k)</option>
+                                </select>
+                            </div>
+                            <p class="price" id="netflix-price">80.000 VNĐ</p>
+                            <button class="btn btn-primary buy-btn" onclick="buyVariantProduct('netflix')">Mua Ngay</button>
+                        </div>
+                    </div>
+
+                    <!-- 7. DỊCH VỤ LOCKET -->
+                    <div class="product-card">
+                        <div class="product-banner">
+                            <img src="locket.jpg" alt="Dịch Vụ Locket" onerror="this.src='https://i.imgur.com/QpZ4d3J.png'">
+                        </div>
+                        <div class="product-info">
+                            <h3>Dịch Vụ Locket</h3>
+                            <p class="desc">Nâng cấp tài khoản Locket Gold, chia sẻ khoảnh khắc với bạn bè.</p>
+                            <div style="margin: 10px 0;">
+                                <label style="font-size: 12px; font-weight: bold; color: var(--text-muted);">Chọn gói dịch vụ:</label>
+                                <select id="locket-variant" onchange="onVariantChange('locket')" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 14px; margin-top: 5px;">
+                                    <option value="30000" data-name="Locket Gold 3 tháng">Locket Gold 3 tháng (30k)</option>
+                                    <option value="100000" data-name="Locket Gold 1 năm">Locket Gold 1 năm (100k)</option>
+                                </select>
+                            </div>
+                            <p class="price" id="locket-price">30.000 VNĐ</p>
+                            <button class="btn btn-primary buy-btn" onclick="buyVariantProduct('locket')">Mua Ngay</button>
+                        </div>
+                    </div>
+
+                    <!-- 8. DỊCH VỤ SPOTIFY -->
+                    <div class="product-card">
+                        <div class="product-banner">
+                            <img src="spotify.jpg" alt="Dịch Vụ Spotify" onerror="this.src='https://i.imgur.com/QpZ4d3J.png'">
+                        </div>
+                        <div class="product-info">
+                            <h3>Dịch Vụ Spotify</h3>
+                            <p class="desc">Tận hưởng âm nhạc không giới hạn, không quảng cáo với Spotify.</p>
+                            <div style="margin: 10px 0;">
+                                <label style="font-size: 12px; font-weight: bold; color: var(--text-muted);">Chọn gói dịch vụ:</label>
+                                <select id="spotify-variant" onchange="onVariantChange('spotify')" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 14px; margin-top: 5px;">
+                                    <option value="50000" data-name="Spotify - Cá nhân 1 tháng">Cá nhân 1 tháng (50k)</option>
+                                </select>
+                            </div>
+                            <p class="price" id="spotify-price">50.000 VNĐ</p>
+                            <button class="btn btn-primary buy-btn" onclick="buyVariantProduct('spotify')">Mua Ngay</button>
+                        </div>
+                    </div>
+
+                    <!-- 9. DỊCH VỤ CAPCUT -->
+                    <div class="product-card">
+                        <div class="product-banner">
+                            <img src="capcut.jpg" alt="Dịch Vụ Capcut" onerror="this.src='https://i.imgur.com/QpZ4d3J.png'">
+                        </div>
+                        <div class="product-info">
+                            <h3>Dịch Vụ Capcut</h3>
+                            <p class="desc">Mở khóa tính năng Capcut Pro để edit video mượt mà, chuyên nghiệp.</p>
+                            <div style="margin: 10px 0;">
+                                <label style="font-size: 12px; font-weight: bold; color: var(--text-muted);">Chọn gói dịch vụ:</label>
+                                <select id="capcut-variant" onchange="onVariantChange('capcut')" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 14px; margin-top: 5px;">
+                                    <option value="100000" data-name="Capcut Pro 1 tháng">Capcut Pro 1 tháng (100k)</option>
+                                    <option value="0" disabled>Capcut Pro 6 tháng (Coming soon)</option>
+                                </select>
+                            </div>
+                            <p class="price" id="capcut-price">100.000 VNĐ</p>
+                            <button class="btn btn-primary buy-btn" onclick="buyVariantProduct('capcut')">Mua Ngay</button>
+                        </div>
+                    </div>
+
+                    <!-- 10. DỊCH VỤ CANVA -->
+                    <div class="product-card">
+                        <div class="product-banner">
+                            <img src="canva.jpg" alt="Dịch Vụ Canva" onerror="this.src='https://i.imgur.com/QpZ4d3J.png'">
+                        </div>
+                        <div class="product-info">
+                            <h3>Dịch Vụ Canva</h3>
+                            <p class="desc">Thiết kế sáng tạo với hàng triệu template Premium từ Canva Pro.</p>
+                            <div style="margin: 10px 0;">
+                                <label style="font-size: 12px; font-weight: bold; color: var(--text-muted);">Chọn gói dịch vụ:</label>
+                                <select id="canva-variant" onchange="onVariantChange('canva')" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 14px; margin-top: 5px;">
+                                    <option value="30000" data-name="Canva Pro 1 tháng">Canva Pro 1 tháng (30k)</option>
+                                    <option value="120000" data-name="Canva Pro 6 tháng">Canva Pro 6 tháng (120k)</option>
+                                    <option value="200000" data-name="Canva Pro 1 năm">Canva Pro 1 năm (200k)</option>
+                                </select>
+                            </div>
+                            <p class="price" id="canva-price">30.000 VNĐ</p>
+                            <button class="btn btn-primary buy-btn" onclick="buyVariantProduct('canva')">Mua Ngay</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="usage-tab" class="app-tab hidden">
+                <h2 class="section-title">Kho Sản Phẩm Của Bạn</h2>
+                <div class="product-grid" id="usage-grid"></div>
+            </div>
+
+            <div id="deposit-tab" class="app-tab hidden">
+                <h2 class="section-title">Nạp Tiền Nhanh Chóng</h2>
+                <div class="deposit-box">
+                    <form id="deposit-form">
+                        <div class="input-group-vertical">
+                            <label>Số tiền muốn nạp (VNĐ)</label>
+                            <input type="number" id="deposit-amount" placeholder="Nhập số tiền (Tối thiểu 10.000)" min="10000" required>
+                        </div>
+                        <div class="input-group-vertical">
+                            <label>Phương thức thanh toán</label>
+                            <select id="deposit-method">
+                                <option value="bank">Chuyển khoản VietQR Chuyển 247</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Tạo Mã Thanh Toán</button>
+                    </form>
+
+                    <div id="qr-section" class="hidden">
+                        <div class="qr-card">
+                            <h3>Quét Mã Để Hoàn Tất</h3>
+                            <div class="qr-container">
+                                <img id="qr-image" class="qr-image" src="" alt="Mã QR Chuyển Khoản MB Bank">
+                            </div>
+                            <div class="bank-details">
+                                <p><strong>Ngân hàng:</strong> MB BANK</p>
+                                <p><strong>Số tài khoản:</strong> <span class="highlight">260520088888</span></p>
+                                <p><strong>Số tiền:</strong> <span id="display-deposit-amount">0</span> đ</p>
+                                <p><strong>Nội dung:</strong> NAP <span id="display-username"></span></p>
+                            </div>
+
+                            <div id="deposit-status-box" class="hidden"></div>
+
+                            <div class="qr-action-container" style="width: 100%; margin-top: 15px;">
+                                <button type="button" id="btn-done-deposit" class="btn btn-success" onclick="confirmDeposit()" style="width: 100%; display: block; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 8px;">
+                                    <i class="fas fa-check-circle"></i> Tôi đã hoàn thành thanh toán
+                                </button>
+                            </div>
+                        </div> 
+                    </div> 
+                </div> 
+            </div> 
+
+            <div id="profile-tab" class="app-tab hidden">
+                <div class="profile-header">
+                    <div class="profile-avatar"><i class="fas fa-user-shield"></i></div>
+                    <div class="profile-info">
+                        <h2 id="profile-username">Tài khoản</h2>
+                        <p class="balance">Ví: <span id="profile-balance">0</span> VNĐ</p>
+                    </div>
+                    <button class="btn btn-danger logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
+                </div>
+
+                <div class="profile-sections">
+                    <div class="section-card">
+                        <h3><i class="fas fa-shopping-bag text-primary"></i> Đơn Hàng Gần Đây</h3>
+                        <div class="filter-tabs">
+                            <span class="badge active">Đang tiến hành</span>
+                            <span class="badge success">Hoàn thành</span>
+                        </div>
+                        <ul id="orders-list" class="data-list"></ul>
+                    </div>
+
+                    <div class="section-card">
+                        <h3><i class="fas fa-history text-success"></i> Nhật Ký Giao Dịch</h3>
+                        <ul id="history-list" class="data-list"></ul>
+                        
+                        <div class="profile-section" style="margin-top: 20px;">
+                            <h3><i class="fas fa-wallet text-warning"></i> Lịch sử nạp tiền</h3>
+                            <ul id="deposit-history-list" class="data-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-tab" class="app-tab hidden">
+                <div class="profile-header" style="background: linear-gradient(135deg, #ef4444, #b91c1c);">
+                    <div class="profile-info" style="color: white;">
+                        <h2><i class="fas fa-cogs"></i> TRUNG TÂM QUẢN TRỊ ADMIN</h2>
+                        <p style="opacity: 0.9;">Phê duyệt nạp tiền và trả hàng nhanh chóng</p>
+                    </div>
+                </div>
+
+                <div class="section-card" style="border: 2px solid #ef4444;">
+                    <h3><i class="fas fa-money-check-alt text-danger"></i> Yêu Cầu Nạp Tiền Đang Chờ</h3>
+                    <div id="admin-pending-deposits"></div>
+                </div>
+
+                <!-- BỔ SUNG: Phần Quản Lý Đơn Hàng Chờ Duyệt cho Admin -->
+                <div class="section-card" style="border: 2px solid #ef4444; margin-top: 25px;">
+                    <h3><i class="fas fa-shopping-cart text-danger"></i> Quản Lý Đơn Hàng Chờ Duyệt</h3>
+                    <div id="admin-pending-orders"></div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="key-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3><i class="fas fa-key text-primary"></i> Kích Hoạt Bản Quyền</h3>
+            <p id="modal-product-title">Vui lòng nhập Key để mở khóa sử dụng sản phẩm này.</p>
+            <input type="text" id="activation-key-input" placeholder="Nhập mã Key của bạn tại đây...">
+            <div class="modal-actions">
+                <button class="btn" onclick="closeKeyModal()">Hủy</button>
+                <button class="btn btn-primary" id="submit-key-btn">Xác Nhận Kích Hoạt</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
